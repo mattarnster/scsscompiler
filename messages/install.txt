@@ -1,33 +1,22 @@
-SCSS Compiler - Install
------------------------
+SCSS Compiler for Sublime Text 3 and 4
+--------------------------------------
 
-Thanks for installing SCSS Compiler.
+Install Ruby and RubyGems. On Windows, use https://rubyinstaller.org/
+and enable "Add Ruby executables to your PATH".
 
-To get started, please follow the operating system specific instructions below:
+Open a new terminal or PowerShell window and install Ruby Sass.
 
-For WINDOWS:
-Download and install the Ruby installer (https://rubyinstaller.org/).
+    gem install --user-install sass --version 3.7.4 --no-document
 
-Ensure the "Add Ruby executables to your PATH" is enabled during the
-installation process.
+Select SCSS, right-click and choose Compile to CSS. Choose the minify
+option for compressed output.
 
-Open an Admin Command or PowerShell window and run the following command:
+If Sublime cannot find the compiler, locate the gem executable directory
+with this command.
 
-gem install sass
+    ruby -rrubygems -e "puts File.join(Gem.user_dir, 'bin')"
 
------------------------------------
+Open Preferences > Browse Packages and create User/SCSSCompiler.sublime-settings.
+Set compiler_path to the full path of scss or scss.bat in that directory.
 
-For LINUX/OSX:
-Open a Terminal window and run the following command:
-
-sudo gem install sass
-We assume that the scss binary is installed in the following location:
-/usr/local/bin.
-
------------------------------------
-
-You can then select the SCSS you wish to compile, right click and use the
-context menu to select Compile SCSS or Compile SCSS with minification.
-
-If you have any issues or requests, please visit:
-https://github.com/mattarnster/scsscompiler
+https://github.com/mattarnster/scsscompiler#settings

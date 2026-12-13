@@ -1,0 +1,23 @@
+SCSS Compiler 2.0.0
+-------------------
+
+You can keep editing while SCSS compiles. If you change the buffer before
+compilation finishes, the plugin discards the results to protect your edits.
+
+When you compile several selections, all of them must succeed before the
+plugin replaces any text. One undo restores all the original selections.
+
+Minification now uses Ruby Sass's compressed output. This preserves spaces
+that matter in selectors such as .parent .child and strings such as "a b".
+The plugin also preserves UTF-8 text and reports compiler errors and timeouts.
+
+Upgrading from 1.x
+------------------
+
+Your existing scsscompile key bindings still work. If Sublime already finds
+Ruby Sass, no setup is needed.
+
+To change the compiler path, timeout or size limits, open Preferences >
+Browse Packages and create User/SCSSCompiler.sublime-settings.
+
+https://github.com/mattarnster/scsscompiler#settings
