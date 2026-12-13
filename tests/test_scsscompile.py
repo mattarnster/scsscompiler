@@ -37,6 +37,20 @@ class CompileCommandTests(unittest.TestCase):
         compiler.communicate.assert_called_once_with(input=b".box { width: 2px; }")
         self.view.replace.assert_called_once_with(self.edit, self.region, ".box{width:2px}")
 
+    @patch.object(scsscompile, "Popen")
+    def test_preserves_utf8_compiler_output(self, popen):
+        css = r'.a::after { content: "é→\n"; }'
+        self.view.substr.return_value = css
+        compiler = popen.return_value
+        compiler.returncode = 0
+        for ending in ("", "\n", "\r\n"):
+            with self.subTest(ending=ending):
+                self.view.replace.reset_mock()
+                output = css + ending
+                compiler.communicate.return_value = (output.encode("utf-8"), b"")
+                self.command.run(self.edit)
+                self.view.replace.assert_called_once_with(self.edit, self.region, output)
+
     @patch.object(scsscompile.sublime, "error_message", create=True)
     @patch.object(scsscompile, "Popen")
     def test_failed_compile_preserves_source(self, popen, error_message):
@@ -61,7 +75,7 @@ class CompileCommandTests(unittest.TestCase):
         compiler.returncode = 0
         compiler.communicate.return_value = (b".a { color: red; }\n", b"Warning\n")
         self.command.run(self.edit)
-        self.view.replace.assert_called_once_with(self.edit, self.region, ".a { color: red; }")
+        self.view.replace.assert_called_once_with(self.edit, self.region, ".a { color: red; }\n")
         error_message.assert_not_called()
 
     @unittest.skipUnless(os.environ.get("TEST_WITH_RUBY_SASS") == "1", "requires Ruby Sass")

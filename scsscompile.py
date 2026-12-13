@@ -19,10 +19,9 @@ class scsscompileCommand(sublime_plugin.TextCommand):
                     message = stderr_data.decode('utf-8', errors='replace').strip()
                     sublime.error_message(message or 'SCSS compilation failed (exit code {}).'.format(p.returncode))
                     continue
-                stdout_data = str(stdout_data).replace('\\n', '\n').replace('\\r', '')
-                stdout_data = stdout_data[2:-2]
+                stdout_data = stdout_data.decode('utf-8')
                 if minify:
-                    stdout_data = str(stdout_data).replace('\n', '').replace('\r', '').replace(' ', '')
+                    stdout_data = stdout_data.replace('\n', '').replace('\r', '').replace(' ', '')
                     stdout_data = re.sub(r'\/\*.+\*\/', '', stdout_data)
                     stdout_data = re.sub(r'\;\}', '}', stdout_data)
                 self.view.replace(edit, region, stdout_data)
