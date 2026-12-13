@@ -1,0 +1,26 @@
+name: Test SCSS Compiler
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: Install Ruby Sass at the plugin's expected path
+        run: |
+          gem install sass --version 3.7.4 --no-document
+          sudo ln -s "$(command -v scss)" /usr/local/bin/scss
+      - name: Test the plugin command
+        env:
+          TEST_WITH_RUBY_SASS: '1'
+        run: python3 -m unittest discover -s tests -v
