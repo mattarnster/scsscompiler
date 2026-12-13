@@ -1,11 +1,8 @@
 name: Test SCSS Compiler
 
 on:
-  push:
-    branches: [dev]
   pull_request:
     branches: [master]
-  workflow_dispatch:
 
 permissions:
   contents: read
