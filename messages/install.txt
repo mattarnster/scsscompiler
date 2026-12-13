@@ -21,13 +21,15 @@ For LINUX/OSX:
 Open a Terminal window and run the following command:
 
 sudo gem install sass
-We assume that the scss binary is installed in the following location:
-/usr/local/bin.
+The plugin searches PATH for scss and falls back to /usr/local/bin/scss.
 
 -----------------------------------
 
-You can then select the SCSS you wish to compile, right click and use the
-context menu to select Compile SCSS or Compile SCSS with minification.
+If Sublime cannot find the compiler, set compiler_path in
+User/SCSSCompiler.sublime-settings to the full path of scss or scss.bat.
+
+Select your SCSS, right-click and choose Compile to CSS. Choose the
+minify option for compressed output.
 
 If you have any issues or requests, please visit:
 https://github.com/mattarnster/scsscompiler

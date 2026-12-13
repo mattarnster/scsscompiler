@@ -1,0 +1,6 @@
+{
+    "compiler_path": "",
+    "timeout": 30,
+    "max_selection_size": 2000000,
+    "max_output_bytes": 16000000
+}
