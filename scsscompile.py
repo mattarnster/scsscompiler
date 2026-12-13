@@ -14,8 +14,11 @@ class scsscompileCommand(sublime_plugin.TextCommand):
                 # Get the selected text  
                 s = self.view.substr(region)
                 p = Popen([scss], stdout=PIPE, stdin=PIPE, stderr=PIPE)
-                stdout_data = p.communicate(input=bytes(s, 'UTF-8'))[0]
-                # print(stdout_data)
+                stdout_data, stderr_data = p.communicate(input=bytes(s, 'UTF-8'))
+                if p.returncode != 0:
+                    message = stderr_data.decode('utf-8', errors='replace').strip()
+                    sublime.error_message(message or 'SCSS compilation failed (exit code {}).'.format(p.returncode))
+                    continue
                 stdout_data = str(stdout_data).replace('\\n', '\n').replace('\\r', '')
                 stdout_data = stdout_data[2:-2]
                 if minify:
