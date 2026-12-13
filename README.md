@@ -2,11 +2,11 @@
 
 Initial idea and inspiration by [@sfdrummer](http://www.twitter.com/sfdrummer), with development help from [@kakersuk](https://github.com/KakersUK).
 
-A Sublime Text 3 plugin which compiles the selected SCSS to CSS in your document window.
-This plugin depends on ruby being installed and the `scss` compiler binary being installed via ruby gems.
+SCSS Compiler converts selected SCSS to CSS in Sublime Text 3 and 4.
+Install Ruby and the `sass` gem to provide the `scss` command.
 
 ### Usage
-Select the SCSS which you wish to compile, right click and select "Compile selected SCSS to CSS". You may need to wait a few seconds for the compilier to do it's thing, and then your SCSS should then be transformed into CSS!
+Select the SCSS, right-click and open **Compile to CSS**. Choose **Compile selected SCSS** or **Compile selected SCSS (minify)** to replace the selection with CSS.
 
 ---
 # Installation on Linux & OS X 
